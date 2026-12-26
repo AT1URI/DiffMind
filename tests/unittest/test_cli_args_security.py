@@ -395,6 +395,3 @@ def test_normalize_cli_flag_and_audit():
     audit_empty = CliArgs.audit_cli_args([])
     assert audit_empty["valid"] is True
     assert audit_empty["total_count"] == 0
-
-
-
