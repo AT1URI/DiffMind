@@ -69,6 +69,14 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 3
+    groups:
+      docker-minor-and-patch:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
     ignore:
       # Dockerfile.github_action_dockerhub builds FROM this project's own
       # published image, tracked by a stage tag rather than a version.
@@ -86,3 +94,11 @@ updates:
     open-pull-requests-limit: 3
     commit-message:
       prefix: chore(pre-commit)
+    groups:
+      pre-commit-minor-and-patch:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch

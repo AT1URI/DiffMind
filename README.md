@@ -2,11 +2,6 @@
 
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://your-org.dev/images/diffmind/logo-dark.png" width="330">
-  <source media="(prefers-color-scheme: light)" srcset="https://your-org.dev/images/diffmind/logo-light.png" width="330">
-  <img src="https://your-org.dev/images/diffmind/logo-light.png" alt="logo" width="330">
-</picture>
 <br>
 An Open-Source AI PR Reviewer
 </div>
@@ -19,7 +14,7 @@ DiffMind is an open-source, AI-powered code review agent that helps teams ship b
 
 ## Sponsors
 
-DiffMind is a community-maintained open-source project. If you'd like to support the project, consider [becoming a sponsor](https://github.com/sponsors/your-org).
+DiffMind is a community-maintained open-source project.
 
 ## Table of Contents
 
@@ -34,7 +29,9 @@ DiffMind is a community-maintained open-source project. If you'd like to support
 ## Getting Started
 
 > [!NOTE]
-> **Docker Hub namespace.** Images are published under [`your-org/diffmind`](https://hub.docker.com/r/your-org/diffmind). Update any pinned `image:` / `docker pull` / `uses: docker://` references when upgrading.
+> The GitHub Action in this repository builds from
+> `Dockerfile.github_action_dockerhub` (see `action.yaml`); no first-party
+> Docker Hub namespace is claimed here.
 
 ### 🚀 Quick Start for DiffMind
 
@@ -53,7 +50,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: DiffMind action step
-      uses: your-org/DiffMind@main
+      uses: AT1URI/DiffMind@main
       env:
         OPENAI_KEY: ${{ secrets.OPENAI_KEY }}
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -67,7 +64,7 @@ Run DiffMind locally on your repository:
 ```bash
 pip install diffmind
 export OPENAI_KEY=your_key_here
-diffmind --pr_url https://github.com/owner/repo/pull/123 review
+diffmind --pr_url https://github.com/<owner>/<repo>/pull/123 review
 ```
 [Complete CLI setup guide](https://docs.diffmind.dev/usage-guide/automations_and_usage/#local-repo-cli)
 
@@ -79,7 +76,7 @@ diffmind --pr_url https://github.com/owner/repo/pull/123 review
 
 ## News and Updates
 
-Full notes for every release are on the [Releases page](https://github.com/your-org/DiffMind/releases).
+Full notes for every release are on the [Releases page](https://github.com/AT1URI/DiffMind/releases).
 
 ## Why Use DiffMind?
 
@@ -114,49 +111,40 @@ ___
 
 </div>
 
-<h4><a href="https://github.com/your-org/DiffMind/pull/1">/describe</a></h4>
-<div align="center">
-<p float="center">
-<img src="https://your-org.dev/images/diffmind/describe_new_short_main.png" width="512">
-</p>
-</div>
+<h4>/describe</h4>
 <hr>
 
-<h4><a href="https://github.com/your-org/DiffMind/pull/1#issuecomment-1">/review</a></h4>
+<h4>/review</h4>
 <div align="center">
 <p float="center">
 <kbd>
-<img src="https://your-org.dev/images/diffmind/review_new_short_main.png" width="512">
 </kbd>
 </p>
 </div>
 <hr>
 
-<h4><a href="https://github.com/your-org/DiffMind/pull/1#issuecomment-2">/improve</a></h4>
+<h4>/improve</h4>
 <div align="center">
 <p float="center">
 <kbd>
-<img src="https://your-org.dev/images/diffmind/improve_new_short_main.png" width="512">
 </kbd>
 </p>
 </div>
 <hr>
 
-<h4><a href="https://github.com/your-org/DiffMind/pull/1#issuecomment-3">/ask</a></h4>
+<h4>/ask</h4>
 <div align="center">
 <p float="center">
 <kbd>
-<img src="https://your-org.dev/images/diffmind/ask_new_short_main.png" width="512">
 </kbd>
 </p>
 </div>
 <hr>
 
-<h4><a href="https://github.com/your-org/DiffMind/issues/1#issuecomment-4">/similar_issue</a></h4>
+<h4>/similar_issue</h4>
 <div align="center">
 <p float="center">
 <kbd>
-<img src="https://your-org.dev/images/diffmind/similar_issue_new_short_main.png" width="512">
 </kbd>
 </p>
 </div>
@@ -188,9 +176,8 @@ See the Tools docs for the full list of tools with example commands, and each to
 
 ## How It Works
 
-The following diagram illustrates DiffMind tools and their flow:
+The tool flow is: a PR/issue event or CLI invocation is dispatched to a tool class, which gathers provider context, builds a prompt, calls the configured model, and posts the result back.
 
-![DiffMind Tools](https://your-org.dev/images/diffmind/diagram-v0.1.png)
 
 ## Data Privacy
 
@@ -201,10 +188,20 @@ https://openai.com/enterprise-privacy
 
 ## Contributing
 
-To contribute to the project, get started by reading our [Contributing Guide](https://github.com/your-org/DiffMind/blob/main/CONTRIBUTING.md).
+To contribute to the project, get started by reading our [Contributing Guide](https://github.com/AT1URI/DiffMind/blob/main/CONTRIBUTING.md).
 
 For local verification, run `PYTHONPATH=. uv run pytest` from the repository root; it discovers the unit-test suite under `tests/unittest` by default. End-to-end tests under `tests/e2e_tests` require provider credentials and should be invoked explicitly, for example `PYTHONPATH=. uv run pytest tests/e2e_tests/test_github_app.py`.
 
 ## ❤️ Community
 
 DiffMind is community-owned and open for contributions and additional maintainers. If you'd like to get involved, open an issue or a PR!
+
+## Attribution
+
+DiffMind is derived from the open-source **PR Agent** project: the Python
+package is still `pr_agent/`, `action.yaml` is named "The PR Agent", and the
+[LICENSE](LICENSE) copyright reads "The PR Agent". DiffMind is a renamed,
+independently maintained derivative — not a from-scratch implementation — and
+the upstream MIT copyright and permission notice in `LICENSE` must be retained
+in all copies. Changes made in this repository are the responsibility of this
+project's maintainers, not the upstream authors.
