@@ -249,7 +249,10 @@ def test_validate_user_args_rejects_forbidden_arg_with_leading_whitespace(prefix
 
 def test_host_only_setting_arg_case_insensitive_and_whitespace():
     assert CliArgs._host_only_setting_arg("  --SKILLS.paths=/etc") == ".skills.paths"
-    assert CliArgs._host_only_setting_arg("--PROMPT_FRAGMENTS.diff_hunk_format=unsafe") == ".prompt_fragments.diff_hunk_format"
+    assert (
+        CliArgs._host_only_setting_arg("--PROMPT_FRAGMENTS.diff_hunk_format=unsafe")
+        == ".prompt_fragments.diff_hunk_format"
+    )
     assert CliArgs._host_only_setting_arg(None) is None
     assert CliArgs._host_only_setting_arg(123) is None
 
