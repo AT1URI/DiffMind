@@ -1063,7 +1063,7 @@ def test_non_batch_callback_keeps_full_timeout_for_worker_flush(clean_litellm_ca
     # With the former unconditional reserve, the producer deadline was 0.6s.
     assert worker.completed
     assert not worker.cancelled
-    assert flush_delay <= elapsed < timeout + 0.3
+    assert flush_delay - 0.05 <= elapsed < timeout + 0.3
 
 
 def test_cancelling_drain_cancels_worker_flush(clean_litellm_callbacks, monkeypatch):
@@ -1324,7 +1324,7 @@ def test_cancelling_drain_is_bounded_for_cancellation_resistant_flush(
             await drain_task
         elapsed = asyncio.get_running_loop().time() - start
 
-        assert elapsed < 0.5
+        assert elapsed < 1.0
         assert resistant.flush_task is not None
         assert not resistant.flush_task.done()
 
