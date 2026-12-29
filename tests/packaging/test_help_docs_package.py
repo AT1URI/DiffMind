@@ -202,8 +202,12 @@ def test_help_docs_distribution_contract(tmp_path):
     uv = shutil.which("uv")
     assert uv, "uv is required for the packaging regression"
     with (REPOSITORY_ROOT / "pyproject.toml").open("rb") as pyproject:
-        required_uv = tomllib.load(pyproject)["tool"]["uv"]["required-version"].removeprefix("==")
-    assert _run([uv, "--version"], cwd=tmp_path).stdout.startswith(f"uv {required_uv} ")
+        required_uv = tomllib.load(pyproject)["tool"]["uv"]["required-version"]
+    # required-version is a floor (">=0.12.10"), not an exact pin: any uv at or
+    # above it is acceptable, matching what uv itself enforces for the project.
+    floor = tuple(int(part) for part in required_uv.removeprefix(">=").removeprefix("==").split("."))
+    reported = _run([uv, "--version"], cwd=tmp_path).stdout.split()[1]
+    assert tuple(int(part) for part in reported.split(".")) >= floor
 
     build_env = os.environ.copy()
     build_env["UV_CACHE_DIR"] = str(tmp_path / "uv-cache")
